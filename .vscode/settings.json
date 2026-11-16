@@ -1,3 +1,10 @@
 {
-    "cmake.sourceDirectory": "${workspaceFolder}/etcd/etcd-cpp-apiv3"
+    "cmake.sourceDirectory": "${workspaceFolder}/etcd/etcd-cpp-apiv3",
+    "C_Cpp.default.compilerPath": "/usr/bin/g++",
+    "C_Cpp.default.cppStandard": "c++17",
+    "C_Cpp.default.includePath": [
+        "${workspaceFolder}/code/server/common",
+        "${workspaceFolder}/code/server/third",
+        "${workspaceFolder}/code/server/third/include"
+    ]
 }
