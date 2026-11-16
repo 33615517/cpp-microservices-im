@@ -6,6 +6,10 @@
 #include <etcd/Value.hpp>
 #include <thread>
 #include "logger.hpp"
+
+namespace xingguichutu_im
+{
+
 // 服务注册客户端类
 class Registry
 {
@@ -105,3 +109,5 @@ private:
     std::shared_ptr<etcd::Client> _client;
     std::shared_ptr<etcd::Watcher> _watcher;
 };
+
+} // namespace xingguichutu_im

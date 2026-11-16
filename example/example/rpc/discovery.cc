@@ -15,16 +15,16 @@ DEFINE_string(call_service, "/service/echo", "服务监控根目录");
 int main(int argc, char *argv[])
 {
     google::ParseCommandLineFlags(&argc, &argv, true);
-    init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
+    xingguichutu_im::init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
 
     // 1. 先构造Rpc信道管理对象
-    auto sm = std::make_shared<bite_im::ServiceManager>();
+    auto sm = std::make_shared<xingguichutu_im::ServiceManager>();
     sm->declared(FLAGS_call_service);
-    auto put_cb = std::bind(&bite_im::ServiceManager::onServiceOnline, sm.get(), std::placeholders::_1, std::placeholders::_2);
-    auto del_cb = std::bind(&bite_im::ServiceManager::onServiceOffline, sm.get(), std::placeholders::_1, std::placeholders::_2);
+    auto put_cb = std::bind(&xingguichutu_im::ServiceManager::onServiceOnline, sm.get(), std::placeholders::_1, std::placeholders::_2);
+    auto del_cb = std::bind(&xingguichutu_im::ServiceManager::onServiceOffline, sm.get(), std::placeholders::_1, std::placeholders::_2);
 
     // 2. 构造服务发现对象
-    Discovery::ptr dclient = std::make_shared<Discovery>(
+    xingguichutu_im::Discovery::ptr dclient = std::make_shared<xingguichutu_im::Discovery>(
         FLAGS_etcd_host,
         FLAGS_base_service,
         put_cb,

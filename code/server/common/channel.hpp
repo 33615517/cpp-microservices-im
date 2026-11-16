@@ -6,7 +6,7 @@
 #include <mutex>
 #include "logger.hpp"
 
-namespace bite_im
+namespace xingguichutu_im
 {
     // 1. 封装单个服务的信道管理类:
     class ServiceChannel
@@ -172,4 +172,4 @@ namespace bite_im
         std::unordered_set<std::string> _follow_services;
         std::unordered_map<std::string, ServiceChannel::ptr> _services;
     };
-}
+} // namespace xingguichutu_im

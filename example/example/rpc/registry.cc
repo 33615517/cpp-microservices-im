@@ -43,7 +43,7 @@ int main(int argc, char *argv[])
 {
 
     google::ParseCommandLineFlags(&argc, &argv, true);
-    init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
+    xingguichutu_im::init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
     // 服务端改造思路：
     // 1. 构造Echo服务；
     //   2. 搭建Rpc服务器；
@@ -77,7 +77,7 @@ int main(int argc, char *argv[])
     }
 
     //     4. 注册服务；
-    Registry::ptr rclient = std::make_shared<Registry>(FLAGS_etcd_host);
+    xingguichutu_im::Registry::ptr rclient = std::make_shared<xingguichutu_im::Registry>(FLAGS_etcd_host);
     rclient->registry(
         FLAGS_base_service + FLAGS_instance_name,
         FLAGS_access_host);
