@@ -4,9 +4,12 @@
 #include <amqpcpp/libev.h>
 #include <openssl/ssl.h>
 #include <openssl/opensslv.h>
-#include <iostream>
+#include <iostream>   
 #include <functional>
 #include "logger.hpp"
+
+namespace xingguichutu_im
+{
 
 class MQClient
 {
@@ -107,3 +110,5 @@ private:
     std::unique_ptr<AMQP::TcpChannel> _channel;
     std::thread _loop_thread;
 };
+
+} // namespace xingguichutu_im
