@@ -12,8 +12,8 @@ DEFINE_int32(log_level, 0, "发布模式下，用于指定日志输出等级");
 int main(int argc, char *argv[])
 {
     google::ParseCommandLineFlags(&argc, &argv, true);
-    init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
-    ASRClient client(FLAGS_app_id, FLAGS_api_key, FLAGS_scret_key);
+    xingguichutu_im::init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
+    xingguichutu_im::ASRClient client(FLAGS_app_id, FLAGS_api_key, FLAGS_scret_key);
     std::string file_content;
     if (aip::get_file_content("test.pcm", &file_content) != 0)
     {
