@@ -9,13 +9,13 @@ int main(int argc, char *argv[])
 {
     
     google::ParseCommandLineFlags(&argc, &argv, true);
-    init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
+    xingguichutu_im::init_logger(FLAGS_run_mode, FLAGS_log_file, FLAGS_log_level);
 
     std::vector<std::string> host_list = {"http://127.0.0.1:9200/"};
     auto client = std::make_shared<elasticlient::Client>(host_list);
     std::cout << (uint64_t)client.get() << std::endl;
 
-    bool ret = ESIndex(client, "test_user").append("nickname")
+    bool ret = xingguichutu_im::ESIndex(client, "test_user").append("nickname")
         .append("phone", "keyword", "standard", true)
         .create();
     if (ret == false) {
@@ -26,7 +26,7 @@ int main(int argc, char *argv[])
     }
 
     //数据的新增
-    ret = ESInsert(client, "test_user")
+    ret = xingguichutu_im::ESInsert(client, "test_user")
         .append("nickname", "张三")
         .append("phone", "15566667777")
         .insert("00001");
@@ -37,7 +37,7 @@ int main(int argc, char *argv[])
         LOG_INFO("数据新增成功!");
     }
     //数据的修改
-    ret = ESInsert(client, "test_user")
+    ret = xingguichutu_im::ESInsert(client, "test_user")
         .append("nickname", "张三")
         .append("phone", "13344445555")
         .insert("00001");
@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
         LOG_INFO("数据更新成功!");
     }
 
-    Json::Value user = ESSearch(client, "test_user")
+    Json::Value user = xingguichutu_im::ESSearch(client, "test_user")
         .append_should_match("phone.keyword", "13344445555")
         //.append_must_not_terms("nickname.keyword", {"张三"})
         .search();
@@ -64,7 +64,7 @@ int main(int argc, char *argv[])
         LOG_INFO("nickname: {}", user[i]["_source"]["nickname"].asString());
     }
 
-    ret = ESRemove(client, "test_user").remove("00001");
+    ret = xingguichutu_im::ESRemove(client, "test_user").remove("00001");
     if (ret == false) {
         LOG_ERROR("删除数据失败");
         return -1;
