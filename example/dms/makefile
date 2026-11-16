@@ -1,2 +1,16 @@
-main : main.cc
-	g++ -g -std=c++17 $^ -o $@ -lamqpcpp -lev -lfmt -lspdlog -lgflags -I../../dms/dypnsapi-20170525/include -I../../dms/dypnsapi-20170525/build/_deps/_alibabacloud_credentials-src/include -I../../dms/dypnsapi-20170525/build/_deps/_alibabacloud_open_api_v2-src/include -I../../dms/dypnsapi-20170525/build/_deps/_darabonba_core-src/include -L../../dms/dypnsapi-20170525/build -L../../dms/dypnsapi-20170525/build/_deps/_alibabacloud_credentials-build/src -L../../dms/dypnsapi-20170525/build/_deps/_alibabacloud_open_api_v2-build -L../../dms/dypnsapi-20170525/build/_deps/_darabonba_core-build/src -lalibabacloud_dypnsapi_20170525 -lalibabacloud_open_api_v2 -lalibabacloud_credentials -ldarabonba_core -Wl,-rpath,'$$ORIGIN/../../dms/dypnsapi-20170525/build' -Wl,-rpath,'$$ORIGIN/../../dms/dypnsapi-20170525/build/_deps/_alibabacloud_credentials-build/src' -Wl,-rpath,'$$ORIGIN/../../dms/dypnsapi-20170525/build/_deps/_alibabacloud_open_api_v2-build' -Wl,-rpath,'$$ORIGIN/../../dms/dypnsapi-20170525/build/_deps/_darabonba_core-build/src'
+CXX ?= g++
+THIRD_DIR := $(abspath ../../code/server/third)
+TARGET ?= test
+CPPFLAGS += -isystem $(THIRD_DIR)/include
+CXXFLAGS += -std=c++17
+LDFLAGS += -L$(THIRD_DIR)/lib -Wl,-rpath,'$$ORIGIN/../../code/server/third/lib'
+LDLIBS += -lalibabacloud_dypnsapi_20170525 -lalibabacloud_open_api_v2 -lalibabacloud_credentials -ldarabonba_core
+
+.PHONY: all clean
+all: $(TARGET)
+
+$(TARGET): test.cc
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $< -o $@ $(LDFLAGS) $(LDLIBS)
+
+clean:
+	$(RM) $(TARGET)
