@@ -47,7 +47,6 @@ build-*/
 CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
-Makefile
 install_manifest.txt
 compile_commands.json
 
@@ -66,3 +65,32 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Locally compiled demo executables (Linux files have no extension)
+/brpc/client
+/brpc/server
+/dms/test/test
+/es/main
+/es/test/main
+/etcd/get
+/etcd/put
+/example/asr/main
+/example/dms/main
+/example/rpc/discovery
+/example/rpc/registry
+/gflags/main
+/gtest/main
+/json/main
+/mq/test/consume
+/mq/test/publish
+/redis++/main
+/spdlog/async
+/spdlog/main
+/spdlog/sync
+/speech/test/main
+/websocket/main
