@@ -1,8 +1,28 @@
 # cpp-microservices-im
 A C++-based instant messaging system built with a microservices architecture.
 
-项目仍在开发中，目前保留各组件练习、公共封装和组合示例的原始目录结构。
-各目录使用自己的 Makefile 或 CMakeLists.txt，暂未提供统一构建入口；部分示例仍需后续完善。
+## 即时通讯项目
+
+- `code/server` 包含网关、用户、好友、文件、语音识别、消息转发和消息存储服务。
+- `code/client/ChatClient` 是 Qt 6 桌面客户端。HTTP 请求和 WebSocket 通知使用 Protobuf。
+- `example` 保留各组件的独立示例。
+
+### 构建 Qt 客户端
+
+在 `code/client/ChatClient` 目录使用 Qt 6.7.3、MSVC 和 vcpkg 安装的 Protobuf。把下面的路径换成实际安装目录。
+
+```powershell
+cmake --preset qt-msvc -DCMAKE_PREFIX_PATH='C:/Qt/6.7.3/msvc2022_64;C:/vcpkg/installed/x64-windows'
+cmake --build --preset qt-msvc-debug
+```
+
+客户端默认使用本机的 HTTP 9000 和 WebSocket 9001 端口。连接其他网关时，在启动进程前设置 `CHAT_HTTP_URL` 和 `CHAT_WEBSOCKET_URL`，WebSocket 地址包含 `/ws`。
+
+### 配置 Docker 服务端
+
+在 `code/server` 目录将 `.env.example` 复制为 `.env`，设置 MySQL 和 RabbitMQ 的密码。把 `conf/*.conf.example` 复制为对应的 `.conf`，填入各服务的 `mysql_pswd`、`mq_pswd` 以及使用的语音识别和短信凭证。MySQL、RabbitMQ 服务与应用连接配置应使用相同的密码。
+
+Compose 的服务镜像使用各模块 `build/` 下的 Linux 可执行文件。先在装有 CMake、Protobuf、ODB 和相应库的 Linux 环境中构建各模块，如 `cmake -S file -B file/build` 和 `cmake --build file/build`。七个模块构建完成后执行 `bash depends.sh`，再执行 `docker compose up -d --build`。
 
 ## 本地配置
 
