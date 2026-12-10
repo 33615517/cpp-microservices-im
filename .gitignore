@@ -100,3 +100,16 @@ Testing/
 # Locally installed libraries and generated CMake package files
 /code/server/third/lib/
 /code/server/third/share/cmake/
+
+# Chat client editor state and deployment output
+/code/client/ChatClient/.vscode/
+/code/client/ChatClient/.qtcreator/
+/code/client/ChatClient/dist/
+/code/client/ChatClient/CMakeUserPresets.json
+
+# Server deployment settings and local build products
+/code/server/conf/*.conf
+/code/server/middle/data/
+/code/server/*/depends/
+/code/server/*/nc
+/code/server/*/test/**/main
