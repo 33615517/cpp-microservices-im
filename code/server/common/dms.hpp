@@ -17,7 +17,10 @@ namespace xingguichutu_im
     public:
         using ptr = std::shared_ptr<DMSClient>;
 
-        DMSClient() : _config(makeConfig()), _client(_config) {}
+        DMSClient(const std::string &accessKeyId,
+                  const std::string &accessKeySecret)
+            : _config(makeConfig(accessKeyId, accessKeySecret)),
+              _client(_config) {}
         // 发送短信验证码
         bool sendCode(const std::string &phone)
         {
@@ -145,19 +148,17 @@ namespace xingguichutu_im
         }
 
         // 初始化阿里云 SDK 配置
-        static AlibabaCloud::OpenApi::Utils::Models::Config makeConfig()
+        static AlibabaCloud::OpenApi::Utils::Models::Config
+        makeConfig(const std::string &accessKeyId,
+                   const std::string &accessKeySecret)
         {
+            if (accessKeyId.empty() || accessKeySecret.empty())
+                throw std::runtime_error("阿里云短信密钥不能为空");
+
             AlibabaCloud::OpenApi::Utils::Models::Config config;
 
-            config.setAccessKeyId(
-                requiredEnv("ALIBABA_CLOUD_ACCESS_KEY_ID"));
-
-            config.setAccessKeySecret(
-                requiredEnv("ALIBABA_CLOUD_ACCESS_KEY_SECRET"));
-
-            std::string token = getEnv("ALIBABA_CLOUD_SECURITY_TOKEN");
-            if (!token.empty())
-                config.setSecurityToken(token);
+            config.setAccessKeyId(accessKeyId);
+            config.setAccessKeySecret(accessKeySecret);
 
             config.setEndpoint("dypnsapi.aliyuncs.com");
             config.setProtocol("HTTPS");
